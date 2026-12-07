@@ -1,4 +1,4 @@
-# ICU Pocket Calculator V1.1
+# ICU Pocket Calculator V1.2
 
 PWA berbahasa Indonesia untuk tenaga klinis dan pembelajaran. Aplikasi statis, tanpa backend, framework, CDN atau proses build. Hasil dihitung lokal. Penyimpanan browser dipakai untuk tema dan cache aplikasi. Input klinis tidak ditulis ke penyimpanan aplikasi.
 
@@ -10,7 +10,7 @@ PWA berbahasa Indonesia untuk tenaga klinis dan pembelajaran. Aplikasi statis, t
 | Cardiovascular | MAP, CO dan CI, SVR, shock index |
 | Respiratory | AGD terintegrasi, Winter, AG dan delta ratio, bikarbonat (Meylon), Horowitz, gradien A–a, ventilator, RSBI |
 | Gastrointestinal | Target energi dan protein, nutrisi enteral kontinu |
-| Genitourinary | Hipernatremia dengan simulasi 24 jam, natrium serial, hiponatremia, Adrogué–Madias, hipokalemia, IWL, urine output, balance cairan |
+| Genitourinary | Hipernatremia dengan simulasi 24 jam, natrium serial, hiponatremia dengan simulasi 24 jam dan koreksi aktual 24/48 jam, Adrogué–Madias, hipokalemia dan konversi KCl, IWL, urine output, balance cairan |
 | Hematology | EBV dan ABL, estimasi Hb pascatransfusi PRC |
 | Drug Calculator | Konversi dosis, pengenceran, pompa dosis ke laju dan laju ke dosis |
 | Body Weight | IBW Devine, PBW ARDSNet, LBW Janmahasatian, BMI |
@@ -24,7 +24,13 @@ PWA berbahasa Indonesia untuk tenaga klinis dan pembelajaran. Aplikasi statis, t
 4. Gunakan URL HTTPS yang ditampilkan pada Settings → Pages. Untuk konfigurasi standar proyek ini, alamat yang diharapkan adalah `https://aladinadin011-create.github.io/ICU---POCKET---CALCULATOR/`.
 5. Buka di Safari iPhone, tunggu status **Siap offline**, lalu pilih **Bagikan → Tambahkan ke Layar Utama**. Aktifkan **Buka sebagai App Web** bila tersedia. Buka dari ikon saat masih online dan tunggu status siap. Uji ulang dalam mode pesawat. [Petunjuk Apple](https://support.apple.com/guide/iphone/iphea86e5236/ios).
 
-Mode offline memerlukan satu pemuatan online yang berhasil setelah pemasangan service worker. Referensi eksternal membutuhkan internet. Sistem operasi dapat menghapus cache. Saat versi baru siap, pilih Muat versi baru. Pada instalasi V1.0 yang belum menampilkan tombol ini, buka aplikasi saat online, lalu tutup semua jendela dan buka kembali agar cache baru aktif. Periksa label V1.1 di bagian bawah sebelum menguji mode pesawat.
+Mode offline memerlukan satu pemuatan online yang berhasil setelah pemasangan service worker. Referensi eksternal membutuhkan internet. Sistem operasi dapat menghapus cache. Saat versi baru siap, pilih Muat versi baru. Pada instalasi V1.0 yang belum menampilkan tombol ini, buka aplikasi saat online, lalu tutup semua jendela dan buka kembali agar cache baru aktif. Periksa label V1.2 pada dashboard atau bagian bawah sebelum menguji mode pesawat.
+
+## Memperbarui instalasi V1.1
+
+Ekstrak paket V1.2. Unggah seluruh isinya ke root sumber publikasi repository yang sama dan commit. Tunggu deployment GitHub Pages selesai. Buka alamat yang sama saat online dari ikon aplikasi, tunggu tombol **Muat versi baru**, lalu pilih tombol saat formulir tidak sedang digunakan. Jika tombol belum muncul, tutup seluruh jendela aplikasi dan tab Safari yang membuka alamat ini, lalu buka kembali secara online. Cek **V1.2** pada dashboard dan status **Siap offline** sebelum menguji mode pesawat. Cache versi rilis ini adalah 1.2.0.
+
+Lihat [Changelog](CHANGELOG.md), [Laporan uji](TEST-REPORT.md), dan [Dokumentasi rumus](FORMULAS.md).
 
 ## Tinjauan klinis
 

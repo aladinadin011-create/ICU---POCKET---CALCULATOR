@@ -1,30 +1,36 @@
-# Laporan pengujian ICU Pocket Calculator V1.1
+# Laporan pengujian ICU Pocket Calculator V1.2
 
-**Hasil** — 51 pengujian otomatis lulus dengan Node.js. Jalankan `npm test` dari root paket untuk mengulang pengujian.
+**Hasil** — 58 pengujian otomatis. Jalankan `npm test` dari root paket dengan Node.js 20+.
 
-## Kasus acuan hipernatremia
+## Kasus acuan hiponatremia
 
-BB 60 kg, faktor TBW 0,50, Na awal 160 mEq/L, target turun 8 mEq/L dalam 24 jam, D5W dan mode otomatis.
+Perempuan, BB 60 kg, faktor TBW 0,50, Na awal 118 mEq/L, target +6 mEq/L dalam 24 jam, NaCl 3%, mode otomatis.
 
-| Parameter | Acuan | Hasil |
-|---|---:|---:|
-| TBW | 30 L | 30 L |
-| Defisit air bebas hingga Na 140 | 4,286 L | 4,286 L |
-| Target Na 24 jam | 152 mEq/L | 152 mEq/L |
-| Defisit air bebas untuk target 24 jam | 1,579 L | 1,579 L |
-| Laju infus estimasi | 65,79 mL/jam | 65,79 mL/jam |
-| Prediksi Na jam ke-24 | 152 mEq/L | 152 mEq/L |
+| Parameter | Hasil |
+|---|---:|
+| TBW | 30 L |
+| Na target | 124 mEq/L |
+| Selisih natrium teoritis | 180 mEq |
+| Adrogué–Madias | +12,74 mEq/L pada 1 L pertama |
+| Volume model 24 jam | 462,72 mL |
+| Laju estimasi | 19,28 mL/jam |
+| Na prediksi jam ke-24 | 124 mEq/L |
+| Kenaikan rata-rata model | 0,25 mEq/L/jam |
 
-Perhitungan internal memakai presisi penuh. Nilai pada tabel dibulatkan untuk tampilan.
+## Kasus acuan hipokalemia
 
-## Cakupan
-
-| Area | Verifikasi |
+| Kondisi | Hasil |
 |---|---|
-| Regresi | 33 kalkulator lain dari V1.0 diuji dengan kasus acuan. Sembilan modul dan referensi per kalkulator teridentifikasi. |
-| Hipernatremia dan serial | Keempat cairan, pilihan faktor TBW, koma desimal, target yang tidak dapat dicapai, laju manual dan nol, tanda ΔNa serial, serta peringatan 8 dan 10 mEq/L. |
-| Grafik | Pengujian dengan objek DOM tiruan memeriksa perubahan pembacaan dan penanda waktu serta keenam interval keluaran. |
-| Offline | Simulasi service worker pada subpath GitHub Pages memeriksa cache aset, navigasi offline, dan penggantian cache 1.0.0 menjadi 1.1.0 tanpa menghapus cache proyek lain. |
+| K 3,0 → 3,5 dengan ginjal adekuat | ΔK 0,5 mEq/L. Estimasi empiris kumulatif 50 mEq. Kolom dosis pilihan klinisi tidak terisi otomatis. |
+| Dosis pilihan klinisi 20 mEq, sediaan 2 mEq/mL | Volume konsentrat 10 mL sebelum pengenceran. |
+| K 2,5 → 3,0 | ΔK 0,5 mEq/L, peringatan berat, estimasi empiris numerik disembunyikan. |
+| K 2,2 → 18,5 | Ditolak, tanpa estimasi KCl. |
 
-Uji otomatis memeriksa rumus dan perilaku perangkat lunak. Instalasi, render, pembaruan cache, dan mode pesawat di Safari iPhone fisik masih memerlukan uji perangkat. Laju dan kurva adalah estimasi model tertutup yang perlu dinilai bersama pemeriksaan serial dan kondisi pasien.
+## Cakupan teknis
+
+- Kasus acuan dan batas skor pada seluruh sembilan modul. Kalkulator hipernatremia V1.1 dan konversi infus kalium lama tetap diuji.
+- Mode otomatis dan manual, ketiga komposisi cairan, target yang tidak dapat dicapai, batas koreksi, serta koreksi aktual dan kumulatif Na 24/48 jam.
+- Batas derajat hipokalemia, input desimal titik dan koma, kadar manual, AKI/oliguria dan fungsi ginjal belum dievaluasi.
+- Grafik kedua arah dengan DOM tiruan, pemilih waktu dan tabel interval. Cache offline diuji melalui simulasi service worker pada subpath GitHub Pages, termasuk penggantian 1.1.0 ke 1.2.0.
+- Pengujian teknis memeriksa rumus dan perilaku perangkat lunak. Uji instalasi, pembaruan, tampilan dan mode pesawat pada perangkat fisik serta validasi klinis end-to-end masih diperlukan.
 

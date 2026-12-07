@@ -1,3 +1,4 @@
+import {hyponatremiaGuide} from './lib/hyponatremia-guide.mjs';
 import {drawSodiumChart,sodiumFollowup} from './lib/sodium-chart.mjs';
 import {modules,cards} from './lib/catalog.mjs';
 import {references} from './lib/references.mjs';
@@ -42,7 +43,7 @@ function searchIndex(query) {
  });
 }
 function home() {
- view.innerHTML='<section class="hero"><div class="hero-content"><p class="eyebrow">PERANGKAT KLINIS ICU</p><h1>ICU Pocket<br>Calculator</h1><p>Kalkulator ICU dengan rumus, satuan dan konteks klinis di setiap hasil.</p></div><div class="hero-cross" aria-hidden="true"></div></section>'+
+ view.innerHTML='<section class="hero"><div class="hero-content"><p class="eyebrow">PERANGKAT KLINIS ICU · V1.2</p><h1>ICU Pocket<br>Calculator</h1><p>Kalkulator ICU dengan rumus, satuan dan konteks klinis di setiap hasil.</p></div><div class="hero-cross" aria-hidden="true"></div></section>'+
   '<section class="search-area"><label for="find">Cari kalkulator</label><input id="find" type="search" placeholder="Misalnya AGD, syringe pump atau SOFA" autocomplete="off"><div id="matches" aria-live="polite"></div></section>'+
   '<section id="module-list"><h2>Modul klinis</h2><div class="grid">'+modules.map(([id,title,desc,glyph,items])=>'<a class="tile" href="#m/'+id+'"><span class="glyph">'+icon(glyph)+'</span><div><h3>'+title+'</h3><p>'+desc+'</p><small>'+items.length+' kalkulator</small></div><span class="arrow" aria-hidden="true">›</span></a>').join('')+'</div></section>'+
   '<p class="notice">Alat bantu untuk tenaga klinis dan pembelajaran. Verifikasi input, dosis, keputusan klinis, dan protokol setempat sebelum digunakan.</p>';
@@ -74,9 +75,9 @@ function calculator(card) {
   (card.safety?'<p class="notice">'+esc(card.safety)+'</p>':'')+
   '<div class="calc-grid"><form class="panel" novalidate><h2>Data masukan</h2><div class="fields">'+card.fields.map(field=>formField(field,card.defaults?.[field.key])).join('')+'</div>'+
   '<button class="reset" type="reset">Kosongkan dan reset</button></form><section class="panel results" aria-labelledby="res-title"><h2 id="res-title">Hasil</h2><div id="result" aria-live="polite"></div></section></div>'+
-  (card.id==='hyperna'?'<div id="sodium-plot"></div>':'')+
+  (['hyperna','hypona'].includes(card.id)?'<div id="sodium-plot"></div>':'')+
   '<div class="info"><section><h2>Interpretasi dan pemantauan</h2><p>'+esc(card.clinical)+'</p></section>'+
-  (card.id==='hyperna'?sodiumFollowup():card.id==='na-serial'?'<section><a href="#c/hyperna">Kembali ke simulasi hipernatremia</a></section>':'')+
+  (card.id==='hyperna'?sodiumFollowup():card.id==='hypona'?hyponatremiaGuide():card.id==='hypona-serial'?'<section><a href="#c/hypona">Kembali ke simulasi hiponatremia</a></section>':card.id==='na-serial'?'<section><a href="#c/hyperna">Kembali ke simulasi hipernatremia</a></section>':'')+
   '<details><summary>Rumus dan referensi</summary><p class="formula">'+esc(card.formula)+'</p>'+referenceList(card.refs)+'</details></div>';
  const form=view.querySelector('form');
  const result=document.querySelector('#result');

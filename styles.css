@@ -107,3 +107,6 @@ input::placeholder{color:var(--muted)}
 .sodium-followup{padding-left:20px}
 .sodium-followup li+li{margin-top:8px}
 @media(max-width:480px){.top-inner{flex-wrap:wrap;padding-block:8px}.sodium-table{font-size:.84rem}}
+
+.chart-ceiling{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:2 4}
+.chart-legend li:nth-child(4)::before{border-top:2px dotted var(--ink)}
