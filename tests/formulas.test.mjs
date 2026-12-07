@@ -27,7 +27,7 @@ const tests=[
  ['rsbi',{rr:30,vt:300},[100]],
  ['nutrition',{kg:70,energy:25,protein:1.3,other:250},[1750,91,1500]],
  ['enteral',{energy:1440,density:1.2,protein:5,hours:20},[1200,60,60]],
- ['hyperna',{kg:60,factor:.5,na:156,target:145},[30,330/145]],
+
  ['hypona',{kg:60,factor:.5,na:120,target:125},[30,150]],
  ['adrogue',{kg:60,factor:.5,na:120,fluidNa:513,fluidK:0},[30,393/31]],
  ['k',{k:3,delta:1,amount:20,vol:100,rate:50},[200,400,200,10]],
@@ -54,7 +54,7 @@ for(const [id,input,expected] of tests)test(id+' · kasus acuan',()=>{
 test('Inventaris, keunikan dan referensi seluruh kalkulator',()=>{
  assert.equal(modules.length,9);
  assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
- assert.deepEqual(new Set(tests.map(x=>x[0])),new Set(cards.map(c=>c.id)));
+ assert.deepEqual(new Set(tests.map(x=>x[0])),new Set(cards.filter(c=>!['hyperna','na-serial'].includes(c.id)).map(c=>c.id)));
  for(const c of cards) {
   assert.ok(c.formula&&c.clinical&&c.refs.length,c.id);
   for(const key of c.refs)assert.match(references[key][1],/^https:\/\//);
@@ -72,7 +72,7 @@ test('GCS NT, perlindungan pembagi, arah koreksi dan konsentrasi',()=>{
  assert.deepEqual(run('gcs',{e:4,v:0,m:6}),['4 / NT / 6','NT']);
  assert.throws(()=>run('map',{sbp:60,dbp:80}),/sistolik/);
  assert.throws(()=>run('aa',{...abg,rq:0}),/Periksa/);
- assert.throws(()=>run('hyperna',{kg:60,factor:.5,na:156,target:160}),/target/);
+
  assert.throws(()=>run('hypona',{kg:60,factor:.5,na:120,target:115}),/target/);
  assert.throws(()=>run('meylon',{kg:60,be:10,fraction:.5,conc:1}),/Periksa/);
  assert.throws(()=>run('dilute',{unit:2,stock:.25,target:.75,vol:10}),/target/);

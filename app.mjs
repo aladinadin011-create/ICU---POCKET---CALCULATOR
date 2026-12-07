@@ -1,3 +1,4 @@
+import {drawSodiumChart,sodiumFollowup} from './lib/sodium-chart.mjs';
 import {modules,cards} from './lib/catalog.mjs';
 import {references} from './lib/references.mjs';
 import {fmt,validate} from './lib/model.mjs';
@@ -60,10 +61,10 @@ function modulePage(row) {
  view.innerHTML='<a class="back" href="#home">‹ Semua modul</a><section class="section-heading"><span class="glyph">'+icon(glyph)+'</span><h1>'+title+'</h1><p>'+desc+'</p></section>'+
   '<div class="link-list">'+items.map(card=>'<a href="#c/'+card.id+'">'+esc(card.title)+' <span aria-hidden="true">›</span></a>').join('')+'</div>';
 }
-function formField(field) {
+function formField(field,defaultValue) {
  const label='<label for="field-'+field.key+'">'+esc(field.label)+(field.unit?' <span class="unit">'+esc(field.unit)+'</span>':'')+'</label>';
  if(field.options) return '<div class="field" data-key="'+field.key+'">'+label+'<select id="field-'+field.key+'" name="'+field.key+
-  '"><option value="">Pilih…</option>'+field.options.map(([value,text])=>'<option value="'+value+'">'+esc(text)+'</option>').join('')+'</select></div>';
+  '"><option value="">Pilih…</option>'+field.options.map(([value,text])=>'<option value="'+value+'"'+(value===defaultValue?' selected':'')+'>'+esc(text)+'</option>').join('')+'</select></div>';
  return '<div class="field" data-key="'+field.key+'">'+label+'<input id="field-'+field.key+'" name="'+field.key+
   '" type="text" inputmode="'+(field.min<0?'text':field.integer?'numeric':'decimal')+'" autocomplete="off" spellcheck="false" value="'+esc(field.value??'')+'"></div>';
 }
@@ -71,13 +72,17 @@ function calculator(card) {
  const parent=modules.find(row=>row[4].includes(card));
  view.innerHTML='<a class="back" href="#m/'+parent[0]+'">‹ '+parent[1]+'</a><div class="section-heading"><h1>'+esc(card.title)+'</h1></div>'+
   (card.safety?'<p class="notice">'+esc(card.safety)+'</p>':'')+
-  '<div class="calc-grid"><form class="panel" novalidate><h2>Data masukan</h2><div class="fields">'+card.fields.map(formField).join('')+'</div>'+
+  '<div class="calc-grid"><form class="panel" novalidate><h2>Data masukan</h2><div class="fields">'+card.fields.map(field=>formField(field,card.defaults?.[field.key])).join('')+'</div>'+
   '<button class="reset" type="reset">Kosongkan dan reset</button></form><section class="panel results" aria-labelledby="res-title"><h2 id="res-title">Hasil</h2><div id="result" aria-live="polite"></div></section></div>'+
+  (card.id==='hyperna'?'<div id="sodium-plot"></div>':'')+
   '<div class="info"><section><h2>Interpretasi dan pemantauan</h2><p>'+esc(card.clinical)+'</p></section>'+
+  (card.id==='hyperna'?sodiumFollowup():card.id==='na-serial'?'<section><a href="#c/hyperna">Kembali ke simulasi hipernatremia</a></section>':'')+
   '<details><summary>Rumus dan referensi</summary><p class="formula">'+esc(card.formula)+'</p>'+referenceList(card.refs)+'</details></div>';
  const form=view.querySelector('form');
  const result=document.querySelector('#result');
+ const plot=document.querySelector('#sodium-plot');
  const update=()=>{
+  plot?.replaceChildren();
   const data={};
   let ready=true;
   for (const field of card.fields) {
@@ -92,8 +97,16 @@ function calculator(card) {
   }
   if(!ready) {result.innerHTML='<p class="muted">Lengkapi semua input yang terlihat untuk menghitung.</p>';return;}
   try {
-   const rows=validate(card,Object.fromEntries(new FormData(form)));
+   const calculated=validate(card,Object.fromEntries(new FormData(form)));
+   const rows=Array.isArray(calculated)?calculated:calculated.rows;
    result.innerHTML='<dl>'+rows.map(row=>'<div><dt>'+esc(row.label)+'</dt><dd>'+esc(fmt(row.value,row.digits))+(row.unit?' <small>'+esc(row.unit)+'</small>':'')+'</dd></div>').join('')+'</dl>';
+   for(const warning of calculated.warnings??[]) {
+     const message=document.createElement('p');
+     message.className='notice';
+     message.textContent=warning;
+     result.append(message);
+   }
+   if(plot&&calculated.projection) drawSodiumChart(plot,calculated.projection);
   } catch(error) {result.innerHTML='<p class="notice">'+esc(error.message)+'</p>';}
  };
  form.addEventListener('input',update);
@@ -125,7 +138,24 @@ render();
 async function offlineStatus() {
  if(!('serviceWorker' in navigator)) {status.textContent='Offline tidak tersedia';return;}
  try {
-  const registration=await navigator.serviceWorker.register('./sw.js');
+  const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  const update=document.querySelector('#update-app');
+  let requested=false;
+  function offerUpdate() {
+    update.hidden=!(registration.waiting&&navigator.serviceWorker.controller);
+  }
+  update.addEventListener('click',()=>{
+    if(!registration.waiting)return;
+    requested=true;
+    registration.waiting.postMessage({type:'ACTIVATE_UPDATE'});
+  });
+  registration.addEventListener('updatefound',()=>{
+    registration.installing?.addEventListener('statechange',offerUpdate);
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(requested)location.reload();
+  });
+  offerUpdate();
   const show=()=>{status.textContent=navigator.serviceWorker.controller?(navigator.onLine?'Siap offline':'Mode offline'):'Menyiapkan offline…';};
   if (!registration.active&&registration.installing) registration.installing.addEventListener('statechange',event=>{
     if(event.target.state==='redundant'&&!navigator.serviceWorker.controller) status.textContent='Cache offline belum siap';

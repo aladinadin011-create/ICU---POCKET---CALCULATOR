@@ -17,7 +17,7 @@ test('Manifest, ikon, embedded module cache dan pemuatan offline di subpath GitH
  }
  const listeners={};
  const cachesByName=new Map();
- const old='icu-pocket:'+scope+':old',foreign='icu-pocket:https://example.test/other/:old';
+ const old='icu-pocket:'+scope+':1.0.0',foreign='icu-pocket:https://example.test/other/:old';
  cachesByName.set(old,new Map());cachesByName.set(foreign,new Map());
  const self={registration:{scope},clients:{claim:async()=>{}},addEventListener:(name,fn)=>{listeners[name]=fn;}};
  const caches={
@@ -44,6 +44,7 @@ test('Manifest, ikon, embedded module cache dan pemuatan offline di subpath GitH
  const complete=name=>new Promise(resolve=>listeners[name]({waitUntil:resolve}));
  await complete('install');await complete('activate');
  assert.ok(!cachesByName.has(old));assert.ok(cachesByName.has(foreign));
+ assert.ok(cachesByName.has('icu-pocket:'+scope+':1.1.0'));
  const request=(path,mode='same-origin')=>new Promise(resolve=>listeners.fetch({request:{url:new URL(path,scope).href,method:'GET',mode},respondWith:resolve}));
  assert.match(await request('./?offline=1','navigate'),/ICU Pocket Calculator/);
  const visited=new Set();
@@ -56,7 +57,7 @@ test('Manifest, ikon, embedded module cache dan pemuatan offline di subpath GitH
   }
  }
  await verifyModules('app.mjs');
- assert.equal(visited.size,9);
+ assert.equal(visited.size,11);
  assert.match(await request('styles.css'),/prefers-color-scheme/);
  assert.match(await request('manifest.webmanifest'),/standalone/);
  await access(new URL('.nojekyll',root));
