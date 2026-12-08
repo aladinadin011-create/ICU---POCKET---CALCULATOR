@@ -1,5 +1,11 @@
 # Changelog
 
+## V1.2.1
+
+- Menghapus dua kalkulator hipokalemia dari Genitourinary. Tersedia 8 kalkulator di Genitourinary dan 35 di seluruh aplikasi.
+- Memperbarui versi dashboard dan cache PWA ke 1.2.1. Aktivasi menghapus cache lama untuk scope aplikasi.
+- Regresi mencakup semua kalkulator yang dipertahankan, termasuk simulasi hipernatremia dan hiponatremia.
+
 ## V1.2.0 · Electrolyte Update
 
 - Memperbarui hiponatremia dengan tiga cairan, dua mode laju, grafik dan prediksi 24 jam, skrining ODS, serta penilaian aktual dan kumulatif 24/48 jam.

@@ -30,7 +30,6 @@ const tests=[
 
 
  ['adrogue',{kg:60,factor:.5,na:120,fluidNa:513,fluidK:0},[30,393/31]],
- ['k-infusion',{k:3,delta:1,amount:20,vol:100,rate:50},[200,400,200,10]],
  ['iwl',{kg:70,hours:24,factor:.5},[840]],
  ['urine',{kg:60,hours:6,urine:180},[.5]],
  ['balance',{hours:24,input:2400,urine:1400,other:400,iwl:700},[600,-100,25]],
@@ -53,8 +52,11 @@ for(const [id,input,expected] of tests)test(id+' · kasus acuan',()=>{
 });
 test('Inventaris, keunikan dan referensi seluruh kalkulator',()=>{
  assert.equal(modules.length,9);
+ assert.equal(cards.length,35);
+ assert.deepEqual(modules.find(module=>module[0]==='gu')[4].map(card=>card.id),
+  ['hyperna','na-serial','hypona','hypona-serial','adrogue','iwl','urine','balance']);
  assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
- assert.deepEqual(new Set(tests.map(x=>x[0])),new Set(cards.filter(c=>!['hyperna','na-serial','hypona','hypona-serial','k'].includes(c.id)).map(c=>c.id)));
+ assert.deepEqual(new Set(tests.map(x=>x[0])),new Set(cards.filter(c=>!['hyperna','na-serial','hypona','hypona-serial'].includes(c.id)).map(c=>c.id)));
  for(const c of cards) {
   assert.ok(c.formula&&c.clinical&&c.refs.length,c.id);
   for(const key of c.refs)assert.match(references[key][1],/^https:\/\//);

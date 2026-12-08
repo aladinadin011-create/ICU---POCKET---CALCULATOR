@@ -2,13 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {validate,fmt} from '../lib/model.mjs';
 import {hyponatremia,hypoSerial} from '../lib/hyponatremia.mjs';
-import {hypokalemia} from '../lib/hypokalemia.mjs';
 import {drawSodiumChart} from '../lib/sodium-chart.mjs';
 import {hyponatremiaGuide} from '../lib/hyponatremia-guide.mjs';
 
 const initial={kg:60,profile:1,na:118,rise:6,fluid:0,risk:0,mode:0};
 const sodium=(data={})=>validate(hyponatremia,{...initial,...data});
-const potassium=(data={})=>validate(hypokalemia,{k:3,target:3.5,renal:0,convert:0,...data});
 const get=(result,label)=>result.rows.find(row=>row.label===label)?.value;
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' vs '+b);
 
@@ -73,37 +71,6 @@ test('Laju Na serial dan batas kumulatif 24/48 jam memakai data aktual',()=>{
  const early=validate(hypoSerial,{first:118,last:127,hours:4,risk:0,track:0});
  assert.match(early.warnings.join(' '),/kurang dari 24 jam/);
  assert.throws(()=>validate(hypoSerial,{first:118,last:120,hours:0,risk:0,track:0}));
-});
-test('Hipokalemia · kasus 1 dan 2, estimasi tidak mengisi dosis atau volume otomatis',()=>{
- const result=potassium({k:'3,0',target:'3,5'});
- near(get(result,'Selisih kalium (ΔK)'),.5);
- near(get(result,'Estimasi empiris kumulatif · bukan dosis tunggal'),50);
- assert.equal(get(result,'Dosis yang dimasukkan klinisi'),undefined);
- assert.equal(get(result,'Volume konsentrat sebelum pengenceran'),undefined);
- near(get(potassium({convert:1,dose:20,stock:0}),'Volume konsentrat sebelum pengenceran'),10);
- near(get(potassium({convert:1,dose:'20,0',stock:2,manual:'2,0'}),'Volume konsentrat sebelum pengenceran'),10);
-});
-test('Hipokalemia · kasus 3 dan 4, batas derajat, AKI dan status belum dinilai',()=>{
- const severe=potassium({k:2.5,target:3});
- near(get(severe,'Selisih kalium (ΔK)'),.5);
- assert.match(get(severe,'Derajat hipokalemia'),/Berat/);
- assert.match(severe.warnings.join(' '),/Evaluasi segera/);
- for(const cutoff of [2.5,2.49]){
-  assert.equal(get(potassium({k:cutoff,target:3}),'Estimasi empiris kumulatif · bukan dosis tunggal'),undefined);
- }
- assert.throws(()=>potassium({k:2.2,target:'18,5'}),/Periksa/);
- assert.throws(()=>potassium({k:3.5,target:4}));
- assert.throws(()=>potassium({target:3}));
- assert.throws(()=>potassium({convert:1,dose:20,stock:2,manual:0}));
- assert.equal(get(potassium({k:2.51}),'Derajat hipokalemia'),'Sedang');
- assert.equal(get(potassium({k:2.99}),'Derajat hipokalemia'),'Sedang');
- assert.equal(get(potassium({k:3.49}),'Derajat hipokalemia'),'Ringan');
- for(const renal of [1,2]){
-  const result=potassium({renal,convert:1,dose:20,stock:0});
-  assert.equal(get(result,'Estimasi empiris kumulatif · bukan dosis tunggal'),undefined);
-  near(get(result,'Volume konsentrat sebelum pengenceran'),10);
-  assert.ok(result.warnings.length);
- }
 });
 test('Grafik kenaikan memuat pita +4–6, garis +8, dan titik pembacaan interaktif',()=>{
  const output={},cursor={setAttribute(name,value){this[name]=value;}};

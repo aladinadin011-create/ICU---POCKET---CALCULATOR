@@ -43,7 +43,7 @@ function searchIndex(query) {
  });
 }
 function home() {
- view.innerHTML='<section class="hero"><div class="hero-content"><p class="eyebrow">PERANGKAT KLINIS ICU · V1.2</p><h1>ICU Pocket<br>Calculator</h1><p>Kalkulator ICU dengan rumus, satuan dan konteks klinis di setiap hasil.</p></div><div class="hero-cross" aria-hidden="true"></div></section>'+
+ view.innerHTML='<section class="hero"><div class="hero-content"><p class="eyebrow">PERANGKAT KLINIS ICU · V1.2.1</p><h1>ICU Pocket<br>Calculator</h1><p>Kalkulator ICU dengan rumus, satuan dan konteks klinis di setiap hasil.</p></div><div class="hero-cross" aria-hidden="true"></div></section>'+
   '<section class="search-area"><label for="find">Cari kalkulator</label><input id="find" type="search" placeholder="Misalnya AGD, syringe pump atau SOFA" autocomplete="off"><div id="matches" aria-live="polite"></div></section>'+
   '<section id="module-list"><h2>Modul klinis</h2><div class="grid">'+modules.map(([id,title,desc,glyph,items])=>'<a class="tile" href="#m/'+id+'"><span class="glyph">'+icon(glyph)+'</span><div><h3>'+title+'</h3><p>'+desc+'</p><small>'+items.length+' kalkulator</small></div><span class="arrow" aria-hidden="true">›</span></a>').join('')+'</div></section>'+
   '<p class="notice">Alat bantu untuk tenaga klinis dan pembelajaran. Verifikasi input, dosis, keputusan klinis, dan protokol setempat sebelum digunakan.</p>';

@@ -1,4 +1,4 @@
-# Rumus dan referensi · Electrolyte Update V1.2
+# Rumus dan referensi · Electrolyte Update V1.2.1
 
 Rumus setiap kalkulator, termasuk sembilan modul dari rilis sebelumnya, tersedia di layar **Rumus dan referensi**. Catatan ini merangkum bagian yang diperbarui.
 
@@ -31,16 +31,3 @@ Sasaran konservatif yang digunakan aplikasi adalah +4–6 mEq/L/24 jam. Sinyal O
 - Spasovski dkk. [European Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia](https://doi.org/10.1530/EJE-13-1020).
 - Wagner dkk. [Hypertonic Saline Infusion for Hyponatremia: Limitations of the Adrogué–Madias and Other Formulas](https://doi.org/10.34067/KID.0000000000000075).
 - Verbalis dkk. [Diagnosis, evaluation, and treatment of hyponatremia: expert panel recommendations](https://pubmed.ncbi.nlm.nih.gov/24074529/).
-
-## Hipokalemia
-
-ΔK = K target − K aktual. Estimasi empiris kumulatif = ΔK × 100 mEq. Angka berdasarkan heuristik respons serum terhadap pemberian KCl. Estimasi tidak ditampilkan jika K ≤2,5 mEq/L, terdapat AKI/oliguria, atau fungsi ginjal dan diuresis belum dinilai. Aplikasi tidak mengisi dosis KCl dari angka estimasi.
-
-Volume konsentrat sebelum pengenceran = dosis pilihan klinisi (mEq) / konsentrasi pada label (mEq/mL). KCl konsentrat wajib diencerkan sesuai protokol RS dan tidak boleh diberikan IV push. Formulir konversi konsentrasi akhir dan kiriman K dari V1.1 tetap tersedia di Genitourinary.
-
-### Referensi hipokalemia
-
-- Kim dkk. [Potassium Disorders: Hypokalemia and Hyperkalemia, AAFP 2023](https://www.aafp.org/afp/2023/0100/potassium-disorders-hypokalemia-hyperkalemia).
-- Kardalas dkk. [Hypokalemia: A Clinical Update](https://pubmed.ncbi.nlm.nih.gov/29540487/).
-- DailyMed. [Potassium chloride for injection concentrate, label dan peringatan](https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=559a0a8c-a8fe-40a5-b196-21f9308780ab).
-
