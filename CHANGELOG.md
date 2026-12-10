@@ -1,5 +1,11 @@
 # Changelog
 
+## V1.2.2
+
+- Menambah algoritma diagnosis banding hiponatremia dan hipernatremia, serta kalkulator osmolalitas plasma.
+- Membagi Genitourinary menjadi Diagnostic Tools dan Correction & Monitoring. Tersedia 11 alat Genitourinary dan 38 kalkulator dalam sembilan modul.
+- Memperbarui versi dashboard dan cache PWA ke 1.2.2. Aset diagnostik dapat dimuat offline tanpa dependensi eksternal.
+
 ## V1.2.1
 
 - Menghapus dua kalkulator hipokalemia dari Genitourinary. Tersedia 8 kalkulator di Genitourinary dan 35 di seluruh aplikasi.

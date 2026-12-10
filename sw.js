@@ -1,9 +1,9 @@
 const prefix='icu-pocket:'+self.registration.scope+':';
-const cacheName=prefix+'1.2.1';
+const cacheName=prefix+'1.2.2';
 const assets=[
  './','./index.html','./styles.css','./app.mjs','./manifest.webmanifest',
  './lib/model.mjs','./lib/catalog.mjs','./lib/basics.mjs','./lib/respiratory.mjs',
- './lib/fluids.mjs','./lib/hypernatremia.mjs','./lib/hyponatremia.mjs','./lib/hyponatremia-guide.mjs','./lib/sodium-chart.mjs','./lib/drugs.mjs','./lib/scores.mjs','./lib/references.mjs',
+ './lib/fluids.mjs','./lib/sodium-diagnostics.mjs','./lib/hypernatremia.mjs','./lib/hyponatremia.mjs','./lib/hyponatremia-guide.mjs','./lib/sodium-chart.mjs','./lib/drugs.mjs','./lib/scores.mjs','./lib/references.mjs',
  './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch.png'
 ];
 const shell=new URL('./index.html',self.registration.scope).href;

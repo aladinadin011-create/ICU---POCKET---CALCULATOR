@@ -43,7 +43,7 @@ function searchIndex(query) {
  });
 }
 function home() {
- view.innerHTML='<section class="hero"><div class="hero-content"><p class="eyebrow">PERANGKAT KLINIS ICU · V1.2.1</p><h1>ICU Pocket<br>Calculator</h1><p>Kalkulator ICU dengan rumus, satuan dan konteks klinis di setiap hasil.</p></div><div class="hero-cross" aria-hidden="true"></div></section>'+
+ view.innerHTML='<section class="hero"><div class="hero-content"><p class="eyebrow">PERANGKAT KLINIS ICU · V1.2.2</p><h1>ICU Pocket<br>Calculator</h1><p>Kalkulator ICU dengan rumus, satuan dan konteks klinis di setiap hasil.</p></div><div class="hero-cross" aria-hidden="true"></div></section>'+
   '<section class="search-area"><label for="find">Cari kalkulator</label><input id="find" type="search" placeholder="Misalnya AGD, syringe pump atau SOFA" autocomplete="off"><div id="matches" aria-live="polite"></div></section>'+
   '<section id="module-list"><h2>Modul klinis</h2><div class="grid">'+modules.map(([id,title,desc,glyph,items])=>'<a class="tile" href="#m/'+id+'"><span class="glyph">'+icon(glyph)+'</span><div><h3>'+title+'</h3><p>'+desc+'</p><small>'+items.length+' kalkulator</small></div><span class="arrow" aria-hidden="true">›</span></a>').join('')+'</div></section>'+
   '<p class="notice">Alat bantu untuk tenaga klinis dan pembelajaran. Verifikasi input, dosis, keputusan klinis, dan protokol setempat sebelum digunakan.</p>';
@@ -58,9 +58,14 @@ function home() {
  });
 }
 function modulePage(row) {
- const [,title,desc,glyph,items]=row;
+ const [id,title,desc,glyph,items]=row;
+ const links=list=>'<div class="link-list">'+list.map(card=>'<a href="#c/'+card.id+'">'+esc(card.title)+' <span aria-hidden="true">›</span></a>').join('')+'</div>';
+ const listing=id==='gu'
+  ?'<section class="gu-group"><h2>Diagnostic Tools</h2>'+links(items.filter(card=>card.diagnostic))+'</section>'+
+   '<section class="gu-group"><h2>Correction &amp; Monitoring</h2>'+links(items.filter(card=>!card.diagnostic))+'</section>'
+  :links(items);
  view.innerHTML='<a class="back" href="#home">‹ Semua modul</a><section class="section-heading"><span class="glyph">'+icon(glyph)+'</span><h1>'+title+'</h1><p>'+desc+'</p></section>'+
-  '<div class="link-list">'+items.map(card=>'<a href="#c/'+card.id+'">'+esc(card.title)+' <span aria-hidden="true">›</span></a>').join('')+'</div>';
+  listing;
 }
 function formField(field,defaultValue) {
  const label='<label for="field-'+field.key+'">'+esc(field.label)+(field.unit?' <span class="unit">'+esc(field.unit)+'</span>':'')+'</label>';
@@ -69,21 +74,44 @@ function formField(field,defaultValue) {
  return '<div class="field" data-key="'+field.key+'">'+label+'<input id="field-'+field.key+'" name="'+field.key+
   '" type="text" inputmode="'+(field.min<0?'text':field.integer?'numeric':'decimal')+'" autocomplete="off" spellcheck="false" value="'+esc(field.value??'')+'"></div>';
 }
+function diagnosticOutput(calculated) {
+ const flow=calculated.flow;
+ const meters=calculated.meters;
+ return (flow?.length?'<section class="dx-flow"><h3>Alur interpretasi</h3><ol>'+
+  flow.map(([label,body])=>'<li><details open><summary>'+esc(label)+'</summary><p>'+esc(body)+'</p></details></li>').join('')+'</ol></section>':'')+
+  (meters?.length?'<section class="dx-meter"><h3>Indikator osmolalitas</h3>'+
+   meters.map(([label,value])=>{
+    const pos=Math.max(0,Math.min(100,(value-245)/80*100));
+    const bucket=value<275?'rendah':value<=295?'normal':'tinggi';
+    return '<p>'+esc(label)+' · <strong>'+esc(fmt(value))+' mOsm/kg · '+bucket+'</strong></p>'+
+     '<div class="dx-track" aria-hidden="true"><span style="left:'+pos+'%"></span></div>';
+   }).join('')+
+   '<div class="dx-legend"><span>&lt;275</span><span>275–295</span><span>&gt;295</span></div>'+
+   '<small>Posisi indikator dibatasi pada skala 245–325 mOsm/kg.</small></section>':'');
+}
 function calculator(card) {
  const parent=modules.find(row=>row[4].includes(card));
  view.innerHTML='<a class="back" href="#m/'+parent[0]+'">‹ '+parent[1]+'</a><div class="section-heading"><h1>'+esc(card.title)+'</h1></div>'+
+  (card.emergency?'<p class="notice" id="urgent-diagnostic" role="alert" hidden></p>':'')+
   (card.safety?'<p class="notice">'+esc(card.safety)+'</p>':'')+
   '<div class="calc-grid"><form class="panel" novalidate><h2>Data masukan</h2><div class="fields">'+card.fields.map(field=>formField(field,card.defaults?.[field.key])).join('')+'</div>'+
   '<button class="reset" type="reset">Kosongkan dan reset</button></form><section class="panel results" aria-labelledby="res-title"><h2 id="res-title">Hasil</h2><div id="result" aria-live="polite"></div></section></div>'+
   (['hyperna','hypona'].includes(card.id)?'<div id="sodium-plot"></div>':'')+
   '<div class="info"><section><h2>Interpretasi dan pemantauan</h2><p>'+esc(card.clinical)+'</p></section>'+
   (card.id==='hyperna'?sodiumFollowup():card.id==='hypona'?hyponatremiaGuide():card.id==='hypona-serial'?'<section><a href="#c/hypona">Kembali ke simulasi hiponatremia</a></section>':card.id==='na-serial'?'<section><a href="#c/hyperna">Kembali ke simulasi hipernatremia</a></section>':'')+
+  (card.links?'<section><h2>Kalkulator terkait</h2><ul class="refs">'+card.links.map(([id,label])=>'<li><a href="#c/'+id+'">'+esc(label)+'</a></li>').join('')+'</ul></section>':'')+
   '<details><summary>Rumus dan referensi</summary><p class="formula">'+esc(card.formula)+'</p>'+referenceList(card.refs)+'</details></div>';
  const form=view.querySelector('form');
  const result=document.querySelector('#result');
  const plot=document.querySelector('#sodium-plot');
  const update=()=>{
   plot?.replaceChildren();
+  if(card.emergency) {
+    const urgent=document.querySelector('#urgent-diagnostic');
+    const show=form.elements.namedItem(card.emergency.field).value==='1';
+    urgent.hidden=!show;
+    urgent.textContent=show?card.emergency.message:'';
+  }
   const data={};
   let ready=true;
   for (const field of card.fields) {
@@ -101,7 +129,9 @@ function calculator(card) {
    const calculated=validate(card,Object.fromEntries(new FormData(form)));
    const rows=Array.isArray(calculated)?calculated:calculated.rows;
    result.innerHTML='<dl>'+rows.map(row=>'<div><dt>'+esc(row.label)+'</dt><dd>'+esc(fmt(row.value,row.digits))+(row.unit?' <small>'+esc(row.unit)+'</small>':'')+'</dd></div>').join('')+'</dl>';
+   if(card.diagnostic) result.insertAdjacentHTML('beforeend',diagnosticOutput(calculated));
    for(const warning of calculated.warnings??[]) {
+     if(warning===card.emergency?.message) continue;
      const message=document.createElement('p');
      message.className='notice';
      message.textContent=warning;

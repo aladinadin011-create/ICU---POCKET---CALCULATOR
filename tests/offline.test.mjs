@@ -17,7 +17,7 @@ test('Manifest, ikon, embedded module cache dan pemuatan offline di subpath GitH
  }
  const listeners={};
  const cachesByName=new Map();
- const old='icu-pocket:'+scope+':1.2.0',foreign='icu-pocket:https://example.test/other/:old';
+ const old='icu-pocket:'+scope+':1.2.1',foreign='icu-pocket:https://example.test/other/:old';
  const removed=new URL('lib/hypokalemia.mjs',scope).href;
  cachesByName.set(old,new Map([[removed,'cached V1.2 module']]));cachesByName.set(foreign,new Map());
  const self={registration:{scope},clients:{claim:async()=>{}},addEventListener:(name,fn)=>{listeners[name]=fn;}};
@@ -45,7 +45,7 @@ test('Manifest, ikon, embedded module cache dan pemuatan offline di subpath GitH
  const complete=name=>new Promise(resolve=>listeners[name]({waitUntil:resolve}));
  await complete('install');await complete('activate');
  assert.ok(!cachesByName.has(old));assert.ok(cachesByName.has(foreign));
- assert.ok(cachesByName.has('icu-pocket:'+scope+':1.2.1'));
+ assert.ok(cachesByName.has('icu-pocket:'+scope+':1.2.2'));
  const request=(path,mode='same-origin')=>new Promise(resolve=>listeners.fetch({request:{url:new URL(path,scope).href,method:'GET',mode},respondWith:resolve}));
  assert.match(await request('./?offline=1','navigate'),/ICU Pocket Calculator/);
  const visited=new Set();
@@ -58,9 +58,9 @@ test('Manifest, ikon, embedded module cache dan pemuatan offline di subpath GitH
   }
  }
  await verifyModules('app.mjs');
- assert.equal(visited.size,13);
- assert.match(await request('app.mjs'),/V1\.2\.1/);
- assert.ok(!cachesByName.get('icu-pocket:'+scope+':1.2.1').has(removed));
+ assert.equal(visited.size,14);
+ assert.match(await request('app.mjs'),/V1\.2\.2/);
+ assert.ok(!cachesByName.get('icu-pocket:'+scope+':1.2.2').has(removed));
  let interceptedRemoved=false;
  listeners.fetch({request:{url:removed,method:'GET'},respondWith:()=>{interceptedRemoved=true;}});
  assert.equal(interceptedRemoved,false);

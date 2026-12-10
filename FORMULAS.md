@@ -1,4 +1,4 @@
-# Rumus dan referensi · Electrolyte Update V1.2.1
+# Rumus dan referensi · Electrolyte Update V1.2.2
 
 Rumus setiap kalkulator, termasuk sembilan modul dari rilis sebelumnya, tersedia di layar **Rumus dan referensi**. Catatan ini merangkum bagian yang diperbarui.
 
@@ -31,3 +31,20 @@ Sasaran konservatif yang digunakan aplikasi adalah +4–6 mEq/L/24 jam. Sinyal O
 - Spasovski dkk. [European Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia](https://doi.org/10.1530/EJE-13-1020).
 - Wagner dkk. [Hypertonic Saline Infusion for Hyponatremia: Limitations of the Adrogué–Madias and Other Formulas](https://doi.org/10.34067/KID.0000000000000075).
 - Verbalis dkk. [Diagnosis, evaluation, and treatment of hyponatremia: expert panel recommendations](https://pubmed.ncbi.nlm.nih.gov/24074529/).
+
+## Diagnostic Tools · V1.2.2
+
+- Osmolalitas total estimasi (mOsm/kg) = 2 × Na + glukosa/18 + BUN/2,8 atau 2 × Na + glukosa/18 + ureum/6. Na dalam mEq/L; yang lain dalam mg/dL. Ureum ≈ 2,14 × BUN bila satuannya sama-sama mg/dL.
+- Osmolalitas efektif estimasi = 2 × Na + glukosa/18. Ureum umumnya tidak berkontribusi pada tonisitas. Osmolal gap = osmolalitas terukur − total estimasi. Rumus laboratorium dan rentang gap dapat berbeda.
+- Ambang tampilan konvensional <275, 275–295 inklusif, dan >295 mOsm/kg. Selisih total di bawah estimasi efektif lebih dari 5 mOsm/kg dipakai sebagai tanda cek konsistensi input, bukan batas diagnostik.
+- Hiponatremia hipotonik: Uosm ≤100 mOsm/kg bercabang ke evaluasi asupan air/solut. Pada Uosm >100, gunakan UNa ≤30 atau >30 mEq/L bersama penilaian volume, diuretik dan fungsi ginjal. Periksa sumber osmolalitas, efek glukosa/osmole, dan kemungkinan pseudohiponatremia sebelum menetapkan tonisitas.
+- Hipernatremia: diuresis harian = diuresis per jam ×24 atau gunakan volume 24 jam. Alat memberi sinyal poliuria pada >3 L/hari atau >50 mL/kg/hari; nilai 40–50 mL/kg/hari menurut tren. Uosm <300 dengan poliuria mengarahkan evaluasi DI. Uosm 300–800 mencakup DI parsial dan diuresis osmotik. Uosm >800 mengarahkan evaluasi kehilangan ekstrarenal, asupan air, beban natrium atau beban solut bila poliuria.
+- Hasil diagnosis banding perlu dikonfirmasi dengan pemeriksaan klinis dan laboratorium. Prioritaskan protokol emergensi bila gejala neurologis berat berkaitan dengan dugaan hiponatremia.
+
+### Referensi diagnostik
+
+- [Pedoman Eropa hiponatremia, 2014](https://academic.oup.com/ejendo/article/170/3/G1/6668028) dan [Treatment Standard, 2024](https://academic.oup.com/ndt/article/39/10/1583/7713921).
+- [Korean Society of Nephrology, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9346392/).
+- [Yun dkk., Evaluation and Management of Hypernatremia in Adults, 2023](https://www.kjim.org/journal/view.php?number=170760).
+- [Society for Endocrinology, Inpatient Management of Cranial Diabetes Insipidus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6013691/).
+- [Merck Manual, Water and Sodium Balance](https://www.merckmanuals.com/professional/nephrology/fluid-metabolism/water-and-sodium-balance) dan [University of Iowa Pathology, Osmolality Gap](https://www.healthcare.uiowa.edu/path_handbook/appendix/chem/osmo_gap.html).

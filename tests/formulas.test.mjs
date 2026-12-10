@@ -52,11 +52,11 @@ for(const [id,input,expected] of tests)test(id+' · kasus acuan',()=>{
 });
 test('Inventaris, keunikan dan referensi seluruh kalkulator',()=>{
  assert.equal(modules.length,9);
- assert.equal(cards.length,35);
+ assert.equal(cards.length,38);
  assert.deepEqual(modules.find(module=>module[0]==='gu')[4].map(card=>card.id),
-  ['hyperna','na-serial','hypona','hypona-serial','adrogue','iwl','urine','balance']);
+  ['hypona-dx','hyperna-dx','osmolality','hyperna','na-serial','hypona','hypona-serial','adrogue','iwl','urine','balance']);
  assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
- assert.deepEqual(new Set(tests.map(x=>x[0])),new Set(cards.filter(c=>!['hyperna','na-serial','hypona','hypona-serial'].includes(c.id)).map(c=>c.id)));
+ assert.deepEqual(new Set(tests.map(x=>x[0])),new Set(cards.filter(c=>!c.diagnostic&&!['hyperna','na-serial','hypona','hypona-serial'].includes(c.id)).map(c=>c.id)));
  for(const c of cards) {
   assert.ok(c.formula&&c.clinical&&c.refs.length,c.id);
   for(const key of c.refs)assert.match(references[key][1],/^https:\/\//);
